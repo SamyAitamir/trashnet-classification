@@ -1,7 +1,7 @@
 """MobileNetV3-Small pré-entraîné sur ImageNet.
 
 Usage :
-    python 01_mobilenetv3_small.py --regime {frozen,finetune} [options]
+    python scripts/01_mobilenetv3_small.py --regime {frozen,finetune} [options]
 """
 
 import torch.nn as nn

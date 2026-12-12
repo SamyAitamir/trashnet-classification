@@ -8,7 +8,7 @@ stratifié par classe.
 Produit data/split.csv (colonnes : chemin, classe, groupe, partie).
 
 Usage :
-    python 00_prepare_split.py [--force]
+    python scripts/00_prepare_split.py [--force]
 """
 
 import argparse
@@ -27,7 +27,7 @@ PROPORTION_VAL = 0.15
 DISTANCE_MAX_DOUBLONS = 5
 EXTENSIONS_IMAGES = {".jpg", ".jpeg", ".png"}
 
-DOSSIER_PROJET = Path(__file__).resolve().parent
+DOSSIER_PROJET = Path(__file__).resolve().parent.parent
 DOSSIER_RAW = DOSSIER_PROJET / "data" / "raw"
 FICHIER_SPLIT = DOSSIER_PROJET / "data" / "split.csv"
 

@@ -5,7 +5,7 @@ par époque, contre 15 s après réduction). Les originaux sont déplacés dans
 data/originaux ; les noms de fichiers ne changent pas, data/split.csv reste donc valide.
 
 Usage :
-    python reduire_images.py
+    python scripts/reduire_images.py
 """
 
 from pathlib import Path
@@ -15,7 +15,7 @@ from PIL import Image
 TAILLE_CIBLE = (512, 384)
 QUALITE_JPEG = 95
 
-DOSSIER_PROJET = Path(__file__).resolve().parent
+DOSSIER_PROJET = Path(__file__).resolve().parent.parent
 DOSSIER_RAW = DOSSIER_PROJET / "data" / "raw"
 DOSSIER_REDUIT = DOSSIER_PROJET / "data" / "raw_reduit"
 DOSSIER_ORIGINAUX = DOSSIER_PROJET / "data" / "originaux"

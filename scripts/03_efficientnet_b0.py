@@ -5,7 +5,7 @@ Le prétraitement est le même que pour les autres modèles (redimensionnement d
 suivi d'un recadrage central à 224.
 
 Usage :
-    python 03_efficientnet_b0.py --regime {frozen,finetune} [options]
+    python scripts/03_efficientnet_b0.py --regime {frozen,finetune} [options]
 """
 
 import torch.nn as nn

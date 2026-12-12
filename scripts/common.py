@@ -26,7 +26,7 @@ from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, recall_s
 from torch.utils.data import DataLoader, Dataset
 from torchvision import transforms
 
-DOSSIER_PROJET = Path(__file__).resolve().parent
+DOSSIER_PROJET = Path(__file__).resolve().parent.parent
 FICHIER_SPLIT = DOSSIER_PROJET / "data" / "split.csv"
 DOSSIER_RESULTATS = DOSSIER_PROJET / "results"
 DOSSIER_CHECKPOINTS = DOSSIER_PROJET / "checkpoints"
@@ -98,7 +98,7 @@ def lire_arguments(description, epochs_defaut, lr_defaut, batch_size_defaut, ave
 def lire_split():
     if not FICHIER_SPLIT.exists():
         print(f"Fichier introuvable : {FICHIER_SPLIT}")
-        print("Lancer d'abord : python 00_prepare_split.py")
+        print("Lancer d'abord : python scripts/00_prepare_split.py")
         raise SystemExit(1)
     return pd.read_csv(FICHIER_SPLIT)
 

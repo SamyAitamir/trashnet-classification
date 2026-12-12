@@ -1,7 +1,7 @@
 """Petit CNN entraîné de zéro, référence sans pré-entraînement.
 
 Usage :
-    python 04_cnn_scratch.py [options]
+    python scripts/04_cnn_scratch.py [options]
 """
 
 import torch

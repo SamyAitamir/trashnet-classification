@@ -1,13 +1,18 @@
 # Classification de déchets sur TrashNet
 
+> **Lecture rapide : [analyse.ipynb](analyse.ipynb).** Le notebook présente tout le projet en une lecture,
+> sans avoir à ouvrir les scripts : données, protocole, modèles, comparaisons et évaluation finale, avec le
+> code, les figures et la discussion des résultats. S'il ne s'affiche pas sur GitHub, il est aussi lisible
+> sur [nbviewer](https://nbviewer.org/github/SamyAitamir/trashnet-classification/blob/main/analyse.ipynb).
+>
+> **Résultat principal :** F1 macro de 0,917 ± 0,006 sur le test avec EfficientNet-B0 en finetune.
+
 Comparaison de méthodes de classification d'images sur TrashNet (2 527 photos, 6 classes :
 cardboard, glass, metal, paper, plastic, trash) dans un protocole identique :
 
 - transfert d'apprentissage depuis ImageNet avec MobileNetV3-Small, ResNet-18 et EfficientNet-B0,
   en régime *frozen* (seule la couche finale est entraînée) ou *finetune* (tout le réseau) ;
 - petit CNN entraîné de zéro, comme référence sans pré-entraînement.
-
-La démarche, le code et l'analyse des résultats sont présentés dans [analyse.ipynb](analyse.ipynb).
 
 ## Résultats
 
@@ -85,14 +90,15 @@ Rappel moyen par classe : cardboard 0,97, paper 0,97, metal 0,92, glass 0,91, pl
 ## Structure
 
 ```
-├── analyse.ipynb             démarche, code et analyse des résultats
-├── reduire_images.py         réduction des images à 512x384
-├── 00_prepare_split.py       découpage train / val / test
-├── common.py                 données, entraînement, évaluation, sauvegardes
-├── 01_mobilenetv3_small.py
-├── 02_resnet18.py
-├── 03_efficientnet_b0.py
-├── 04_cnn_scratch.py
+├── analyse.ipynb               démarche, code et analyse des résultats (à lire en premier)
+├── scripts/
+│   ├── reduire_images.py       réduction des images à 512x384
+│   ├── 00_prepare_split.py     découpage train / val / test
+│   ├── common.py               données, entraînement, évaluation, sauvegardes
+│   ├── 01_mobilenetv3_small.py
+│   ├── 02_resnet18.py
+│   ├── 03_efficientnet_b0.py
+│   └── 04_cnn_scratch.py
 ├── data/
 │   ├── raw/<classe>/*.jpg    images (non versionnées)
 │   └── split.csv             découpage utilisé pour tous les résultats
@@ -113,22 +119,24 @@ pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
 pip install -r requirements.txt
 ```
 
+Toutes les commandes se lancent depuis la racine du dépôt.
+
 Données : télécharger [TrashNet](https://huggingface.co/datasets/garythung/trashnet) et placer
 les images dans `data/raw/<classe>/`, puis :
 
 ```bash
-python reduire_images.py
+python scripts/reduire_images.py
 ```
 
-Le fichier `data/split.csv` est fourni. `python 00_prepare_split.py --force` le régénère.
+Le fichier `data/split.csv` est fourni. `python scripts/00_prepare_split.py --force` le régénère.
 
 Entraînement (évaluation sur la validation) :
 
 ```bash
-python 01_mobilenetv3_small.py --regime finetune
-python 02_resnet18.py --regime frozen
-python 03_efficientnet_b0.py --regime finetune --seed 0 --augment non
-python 04_cnn_scratch.py
+python scripts/01_mobilenetv3_small.py --regime finetune
+python scripts/02_resnet18.py --regime frozen
+python scripts/03_efficientnet_b0.py --regime finetune --seed 0 --augment non
+python scripts/04_cnn_scratch.py
 ```
 
 Options : `--seed`, `--epochs`, `--lr`, `--batch-size`, `--augment oui|non`,
@@ -137,7 +145,7 @@ Options : `--seed`, `--epochs`, `--lr`, `--batch-size`, `--augment oui|non`,
 Évaluation finale sur le test (configuration retenue, graines 42, 0 et 1) :
 
 ```bash
-python 03_efficientnet_b0.py --regime finetune --augment non --seed 42 --final-test
+python scripts/03_efficientnet_b0.py --regime finetune --augment non --seed 42 --final-test
 ```
 
 Matériel utilisé : NVIDIA GTX 1060 6 Go, PyTorch 2.14 (CUDA 12.6).

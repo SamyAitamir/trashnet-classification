@@ -1,7 +1,7 @@
 """ResNet-18 pré-entraîné sur ImageNet.
 
 Usage :
-    python 02_resnet18.py --regime {frozen,finetune} [options]
+    python scripts/02_resnet18.py --regime {frozen,finetune} [options]
 """
 
 import torch.nn as nn
